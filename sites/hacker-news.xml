@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="hacker-news">
+  <name>Hacker News</name>
+  <domain>news.ycombinator.com</domain>
+  <keyword>hn</keyword>
+  <keyword>hackernews</keyword>
+  <search-url>https://hn.algolia.com/?q={searchTerms}</search-url>
+  <color>#ff6600</color>
+</site>
