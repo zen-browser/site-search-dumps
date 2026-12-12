@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="wikipedia">
+  <name>Wikipedia</name>
+  <domain>wikipedia.org</domain>
+  <domain>en.wikipedia.org</domain>
+  <keyword>wiki</keyword>
+  <keyword>wikipedia</keyword>
+  <search-url>https://en.wikipedia.org/w/index.php?search={searchTerms}</search-url>
+  <color>#3366cc</color>
+</site>

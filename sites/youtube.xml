@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="youtube">
+  <name>YouTube</name>
+  <domain>youtube.com</domain>
+  <keyword>yt</keyword>
+  <keyword>youtube</keyword>
+  <search-url>https://www.youtube.com/results?search_query={searchTerms}</search-url>
+  <color>#ff0033</color>
+</site>

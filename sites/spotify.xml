@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="spotify">
+  <name>Spotify</name>
+  <domain>spotify.com</domain>
+  <domain>open.spotify.com</domain>
+  <keyword>spotify</keyword>
+  <keyword>sp</keyword>
+  <search-url>https://open.spotify.com/search/{searchTerms}</search-url>
+  <color>#1db954</color>
+</site>

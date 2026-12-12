@@ -1,0 +1,48 @@
+name: Propose a site
+description: Suggest a site that Zen's URL bar should be able to search directly.
+title: "Add site: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in every field. The issue is checked automatically: if everything is valid a pull request is opened for a maintainer to review, otherwise you get a comment saying what to fix.
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+      description: The name shown in the URL bar, written the way the site writes it.
+      placeholder: YouTube
+    validations:
+      required: true
+  - type: input
+    id: domains
+    attributes:
+      label: Domains
+      description: The site's host name, in lowercase, without `https://`, without `www.` and without a path. Separate several with commas.
+      placeholder: youtube.com
+    validations:
+      required: true
+  - type: input
+    id: keywords
+    attributes:
+      label: Keywords
+      description: Short words that offer the search when typed alone in the URL bar. Lowercase, no spaces, at least two characters each. Separate several with commas.
+      placeholder: yt, youtube
+    validations:
+      required: true
+  - type: input
+    id: search-url
+    attributes:
+      label: Search URL
+      description: The address of the site's results page, starting with `https://`, with `{searchTerms}` written exactly once where the search words go. Search for something on the site, copy the address, and replace your words with `{searchTerms}`.
+      placeholder: "https://www.youtube.com/results?search_query={searchTerms}"
+    validations:
+      required: true
+  - type: input
+    id: color
+    attributes:
+      label: Brand colour
+      description: The site's main brand colour as `#rrggbb`, a `#` followed by six hexadecimal digits.
+      placeholder: "#ff0033"
+    validations:
+      required: true

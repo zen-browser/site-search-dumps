@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="github">
+  <name>GitHub</name>
+  <domain>github.com</domain>
+  <keyword>gh</keyword>
+  <keyword>github</keyword>
+  <search-url>https://github.com/search?q={searchTerms}</search-url>
+  <color>#181717</color>
+</site>

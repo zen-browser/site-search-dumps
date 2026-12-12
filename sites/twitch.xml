@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="twitch">
+  <name>Twitch</name>
+  <domain>twitch.tv</domain>
+  <keyword>twitch</keyword>
+  <keyword>ttv</keyword>
+  <search-url>https://www.twitch.tv/search?term={searchTerms}</search-url>
+  <color>#9146ff</color>
+</site>

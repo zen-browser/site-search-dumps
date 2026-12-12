@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="reddit">
+  <name>Reddit</name>
+  <domain>reddit.com</domain>
+  <keyword>reddit</keyword>
+  <keyword>rd</keyword>
+  <search-url>https://www.reddit.com/search/?q={searchTerms}</search-url>
+  <color>#ff4500</color>
+</site>

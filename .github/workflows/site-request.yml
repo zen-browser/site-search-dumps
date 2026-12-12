@@ -1,0 +1,98 @@
+name: Site requests
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: site-request-${{ github.event.issue.number }}
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  ISSUE: ${{ github.event.issue.number }}
+  ISSUE_STATE: ${{ github.event.issue.state }}
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      result: ${{ steps.parse.outputs.result }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - id: parse
+        run: python3 scripts/sites.py issue --event "$GITHUB_EVENT_PATH" --out-dir "$RUNNER_TEMP"
+      - name: Explain what is wrong with the proposal
+        if: steps.parse.outputs.result == 'invalid'
+        run: |
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+          if [ "$ISSUE_STATE" = open ]; then
+            gh issue close "$ISSUE" --reason "not planned"
+          fi
+      - name: Point other issues to the form
+        if: steps.parse.outputs.result == 'other'
+        env:
+          AUTHOR: ${{ github.event.issue.user.login }}
+          ASSOCIATION: ${{ github.event.issue.author_association }}
+        run: |
+          case "$ASSOCIATION" in
+            OWNER|MEMBER|COLLABORATOR) exit 0 ;;
+          esac
+          permission=$(gh api "repos/$GH_REPO/collaborators/$AUTHOR/permission" --jq .permission 2>/dev/null || true)
+          case "$permission" in
+            admin|write) exit 0 ;;
+          esac
+          gh issue comment "$ISSUE" --body "This tracker only accepts site proposals made with the form, so this issue was closed automatically. To propose a site, use https://github.com/$GH_REPO/issues/new?template=site.yml"
+          gh issue close "$ISSUE" --reason "not planned"
+
+  propose:
+    needs: triage
+    if: needs.triage.outputs.result == 'valid'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    env:
+      BASE: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: parse
+        run: |
+          python3 scripts/sites.py issue --event "$GITHUB_EVENT_PATH" --out-dir "$RUNNER_TEMP"
+          grep -qx 'result=valid' "$GITHUB_OUTPUT"
+      - name: Open the pull request
+        env:
+          SITE_ID: ${{ steps.parse.outputs.id }}
+          SITE_FILE: ${{ steps.parse.outputs.file }}
+        run: |
+          branch="site-request/issue-$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -- "$SITE_FILE"
+          git commit --quiet -m "Add site: $SITE_ID" -m "Proposed in #$ISSUE."
+          git push --force origin "$branch"
+
+          pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "Add site: $SITE_ID" --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            pr=$(gh pr create --base "$BASE" --head "$branch" --title "Add site: $SITE_ID" --body-file "$RUNNER_TEMP/pr-body.md")
+          fi
+
+          gh issue comment "$ISSUE" --body "Thanks! The proposal passed the automatic checks and is waiting for a maintainer's review in $pr. Follow that pull request for updates."
+          if [ "$ISSUE_STATE" = open ]; then
+            gh issue close "$ISSUE" --reason completed
+          fi
+
+          # Pull requests opened with GITHUB_TOKEN do not trigger pull_request workflows.
+          gh workflow run validate.yml --ref "$branch" || echo "::warning::Could not start the Validate workflow for $branch."

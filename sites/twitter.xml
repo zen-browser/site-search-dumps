@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="twitter">
+  <name>X</name>
+  <domain>x.com</domain>
+  <domain>twitter.com</domain>
+  <keyword>twitter</keyword>
+  <keyword>tw</keyword>
+  <search-url>https://x.com/search?q={searchTerms}</search-url>
+  <color>#000000</color>
+</site>
