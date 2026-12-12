@@ -312,13 +312,8 @@ def report(errors):
 
 
 def render_json(sites):
-    lines = [
-        json.dumps(site, ensure_ascii=False, separators=(",", ":"))
-        for site in sorted(sites, key=lambda site: site["id"])
-    ]
-    if not lines:
-        return '{"sites":[]}\n'
-    return '{"sites":[\n' + ",\n".join(lines) + "\n]}\n"
+    ordered = sorted(sites, key=lambda site: site["id"])
+    return json.dumps({"sites": ordered}, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def render_xml(site):
