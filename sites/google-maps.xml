@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site id="google-maps">
+  <name>Google Maps</name>
+  <domain>maps.google.com</domain>
+  <keyword>maps</keyword>
+  <keyword>gmaps</keyword>
+  <search-url>https://www.google.com/maps/search/?api=1&amp;query={searchTerms}</search-url>
+  <color>#34a853</color>
+</site>
